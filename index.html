@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="refresh" content="3; url=https://blog.yfwu.de/" />
+  <link rel="canonical" href="https://blog.yfwu.de/" />
+  <title>Redirecting…</title>
+
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#111827;
+      --card:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.14);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --btn:#ffffff; --btnText:#0b1020;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg1:#f4f7ff; --bg2:#eef2ff;
+        --card:rgba(255,255,255,.75);
+        --border:rgba(17,24,39,.10);
+        --text:rgba(17,24,39,.92);
+        --muted:rgba(17,24,39,.62);
+        --btn:#111827; --btnText:#ffffff;
+        --shadow: 0 18px 50px rgba(17,24,39,.15);
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,.35), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(34,211,238,.25), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      padding:24px;
+    }
+    .card{
+      width:min(520px, 100%);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:26px 22px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .row{display:flex; gap:14px; align-items:center}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(99,102,241,.9), rgba(34,211,238,.85));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(99,102,241,.25);
+      flex:0 0 auto;
+    }
+    .logo svg{width:22px; height:22px; fill:white}
+    h1{margin:0; font-size:20px; letter-spacing:.2px}
+    p{margin:12px 0 0; color:var(--muted); line-height:1.55}
+    .url{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color: var(--text);
+    }
+    .actions{
+      margin-top:16px;
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 14px; border-radius:12px;
+      background:var(--btn); color:var(--btnText);
+      font-weight:650;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: transform .08s ease, opacity .2s ease;
+      text-decoration:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .ghost{
+      background: transparent;
+      border:1px solid var(--border);
+      color: var(--text);
+    }
+    .hint{font-size:13px; color:var(--muted)}
+    .count{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      font-size:13px;
+      color: var(--muted);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: rgba(34,211,238,.9);
+      box-shadow: 0 0 0 6px rgba(34,211,238,.12);
+    }
+    footer{
+      margin-top:14px;
+      font-size:12px;
+      color:var(--muted);
+      text-align:center;
+    }
+  </style>
+
+  <script>
+    const target = "https://blog.yfwu.de/";
+    let seconds = 3;
+
+    function goNow(){ location.replace(target); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const s = document.getElementById("sec");
+      const btn = document.getElementById("go");
+      const copy = document.getElementById("copy");
+      const url = document.getElementById("url");
+
+      if (btn) btn.addEventListener("click", (e) => { e.preventDefault(); goNow(); });
+
+      if (copy) copy.addEventListener("click", async () => {
+        try{
+          await navigator.clipboard.writeText(target);
+          copy.textContent = "Copied!";
+          setTimeout(() => copy.textContent = "Copy link", 1200);
+        }catch(e){
+          // ignore
+        }
+      });
+
+      const timer = setInterval(() => {
+        seconds -= 1;
+        if (s) s.textContent = String(seconds);
+        if (seconds <= 0){
+          clearInterval(timer);
+          goNow();
+        }
+      }, 1000);
+
+      if (url) url.textContent = target;
+    });
+  </script>
+</head>
+
+<body>
+  <main class="card" role="main" aria-live="polite">
+    <div class="row">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm1 14.59L8.41 12 10 10.41l3 3 5-5L19.59 10Z"/></svg>
+      </div>
+      <div>
+        <h1>Redirecting to the blog…</h1>
+        <p>
+          You’ll be taken to the destination shortly.
+          If nothing happens, use the button below.
+        </p>
+      </div>
+    </div>
+
+    <div class="url" id="url">https://blog.yfwu.de/</div>
+
+    <div class="actions">
+      <a class="btn" href="https://blog.yfwu.de/" id="go">Go now</a>
+      <button class="btn ghost" type="button" id="copy">Copy link</button>
+      <span class="count" title="Auto redirect countdown">
+        <span class="dot" aria-hidden="true"></span>
+        Redirecting in <strong id="sec">3</strong>s
+      </span>
+    </div>
+
+    <footer>
+      Tip: Bookmark the destination URL for faster access next time.
+    </footer>
+  </main>
+</body>
+</html>
